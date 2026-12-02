@@ -29,9 +29,9 @@
   button{width:100%;background:#ff2e88;color:white;border:none;padding:15px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer}
   footer{background:#222;color:white;text-align:center;padding:25px}
   footer a{color:#ffd700;text-decoration:none}
-  .balloon{position:fixed;bottom:-100px;font-size:40px;z-index:9999;pointer-events:none;animation:floatUp linear infinite}
+  .balloon{position:fixed;bottom:-100px;font-size:40px;z-index:-1;pointer-events:0.5;animation:floatUp linear infinite}
   @keyframes floatUp{to{transform:translateY(-120vh) rotate(20deg)}}
-  .confetti{position:fixed;top:-20px;width:10px;height:15px;z-index:9999;pointer-events:none;animation:fall linear infinite}
+  .confetti{position:fixed;top:-20px;width:10px;height:15px;z-index:-1;pointer-events:0.6;animation:fall linear infinite}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 </head>
