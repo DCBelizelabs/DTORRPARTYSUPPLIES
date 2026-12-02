@@ -29,6 +29,10 @@
   button{width:100%;background:#ff2e88;color:white;border:none;padding:15px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer}
   footer{background:#222;color:white;text-align:center;padding:25px}
   footer a{color:#ffd700;text-decoration:none}
+  .balloon{position:fixed;bottom:-100px;font-size:40px;z-index:9999;pointer-events:none;animation:floatUp linear infinite}
+  @keyframes floatUp{to{transform:translateY(-120vh) rotate(20deg)}}
+  .confetti{position:fixed;top:-20px;width:10px;height:15px;z-index:9999;pointer-events:none;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 </head>
 <body>
@@ -134,6 +138,28 @@ function bookNow(e){
   var msg="Hi Doris! 🎉 My name is "+name+". I want to book a "+type+" for "+date+" with DTorr. Details: "+details+". My number is "+phone;
   window.open("https://wa.me/5016111678?text="+encodeURIComponent(msg),"_blank");
 }
+</script>
+ <script>
+  var balloons = ['🎈','🎈','🎈','🎈','🎈','🎈'];
+  balloons.forEach(function(b, i){
+    var el = document.createElement('div');
+    el.className = 'balloon';
+    el.innerHTML = b;
+    el.style.left = (i * 15 + 5) + '%';
+    el.style.animationDuration = (8 + i*2) + 's';
+    el.style.animationDelay = (i*1.5) + 's';
+    document.body.appendChild(el);
+  });
+  var colors = ['#ff2e88','#ffd700','#ff9a00','#00d4ff','#7CFC00','#ff5e5e'];
+  for(var i=0; i<40; i++){
+    var c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100 + '%';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (3 + Math.random()*3) + 's';
+    c.style.animationDelay = (Math.random()*3) + 's';
+    document.body.appendChild(c);
+  }
 </script>
 </body>
 </html>
