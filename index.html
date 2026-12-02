@@ -146,7 +146,7 @@ function bookNow(e){
     el.className = 'balloon';
     el.innerHTML = b;
     el.style.left = (i * 15 + 5) + '%';
-    el.style.animationDuration = (8 + i*2) + 's';
+    el.style.animationDuration = (25 + i*2) + 's';
     el.style.animationDelay = (i*1.5) + 's';
     document.body.appendChild(el);
   });
@@ -156,7 +156,7 @@ function bookNow(e){
     c.className = 'confetti';
     c.style.left = Math.random()*100 + '%';
     c.style.background = colors[i % colors.length];
-    c.style.animationDuration = (3 + Math.random()*3) + 's';
+    c.style.animationDuration = (12 + Math.random()*12) + 's';
     c.style.animationDelay = (Math.random()*3) + 's';
     document.body.appendChild(c);
   }
